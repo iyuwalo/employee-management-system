@@ -1,7 +1,7 @@
 const employees = [
-      { id: 1, name: 'John Doe', age: 30, department: 'IT', salary: 50000 },
-      { id: 2, name: 'Alice Smith', age: 28, department: 'HR', salary: 45000 },
-      { id: 3, name: 'Bob Johnson', age: 35, department: 'Finance', salary: 60000 },
+      { id: 1, name: 'John Doe', age: 30, department: 'IT', salary: 50000, specialization: 'Js' },
+      { id: 2, name: 'Alice Smith', age: 28, department: 'HR', salary: 45000, specialization: 'Py' },
+      { id: 3, name: 'Bob Johnson', age: 35, department: 'Finance', salary: 60000, specialization: 'Tx' },
       //... More employee records can be added here
     ];
 
@@ -33,3 +33,30 @@ function findEmployeeById(employeeId) {
         document.getElementById('employeesDetails').innerHTML = 'no employee has been found with this ID';
        }
    }
+   function findEmployeeById(specialization) {
+    const foundEmployee = employees.find(employee => employee.id === employeeId);
+    if (foundEmployee) {
+    document.getElementById('employeesDetails').innerHTML =`<p>${foundEmployee.id}: ${foundEmployee.name}: ${foundEmployee.name} - ${foundEmployee.department} - ${foundEmployee.salary}</p>`;
+    }
+    else{
+      document.getElementById('employeesDetails').innerHTML = 'no employee has been found with this ID';
+     }
+ }
+
+ function findEmployeeBySpecialization(specialization) {
+    const foundEmployees = employees.filter(employee => 
+        employee.specialization.toLowerCase() === specialization.toLowerCase()
+    );
+
+    const detailsDiv = document.getElementById('employeesDetails');
+
+    if (foundEmployees.length > 0) {
+        let output = '';
+        foundEmployees.forEach(emp => {
+            output += `<p>${emp.id}: ${emp.name} - ${emp.department} - ${emp.specialization} - $${emp.salary}</p>`;
+        });
+        detailsDiv.innerHTML = output;
+    } else {
+        detailsDiv.innerHTML = `<p>No employee found with specialization: ${specialization}</p>`;
+    }
+}
